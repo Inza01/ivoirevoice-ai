@@ -60,11 +60,11 @@ fragment. This value is server-only. Browser code calls the same-origin route ha
 `NEXT_PUBLIC_*` variables.
 
 The route handler only proxies the Foundation contracts for health, model and language discovery,
-transcription creation/status and translation creation. It forwards neither cookies nor browser
-authorization headers. Mutating calls require a same-origin `Origin` header, request sizes are
-bounded (25 MiB of audio plus a small multipart allowance), upstream calls time out, and public
-error bodies contain stable codes only. The handler does not log or persist request or response
-content.
+transcription creation/status, translation capability discovery and translation creation. It
+forwards neither cookies nor browser authorization headers. Mutating calls require a same-origin
+`Origin` header, request sizes are bounded (25 MiB of audio plus a small multipart allowance),
+upstream calls time out, and public error bodies contain stable codes only. The handler does not log
+or persist request or response content.
 
 The ASR page accepts WAV, MP3, FLAC and OGG up to 25 MiB; FastAPI performs the authoritative decode
 and 30-second duration validation. It uses runtime discovery for `fr`, `en`, `dyu` and compatible
@@ -78,7 +78,8 @@ make api
 make web
 ```
 
-No user audio is retained by this frontend or backend. Translation, learning content and
-pronunciation scoring remain unavailable or explicitly `coming_soon` until their providers and
-content have been validated. This local MVP has no authentication or rate limiting and must not be
-exposed directly to the Internet.
+No user audio or translation text is retained by this frontend or backend. Translation uses a
+local-only NLLB research adapter and every direction remains `experimental` until dedicated human
+evaluation. Missing local weights fail safely and are never downloaded by the application. Learning
+content and pronunciation scoring remain `coming_soon`. This local MVP has no authentication or rate
+limiting and must not be exposed directly to the Internet.

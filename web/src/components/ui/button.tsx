@@ -5,12 +5,13 @@ type SharedProps = {
   children: ReactNode;
   className?: string;
   href?: string;
+  onClick?: () => void;
 };
 
 type ButtonProps = SharedProps &
   Pick<
     ButtonHTMLAttributes<HTMLButtonElement>,
-    "aria-busy" | "aria-describedby" | "aria-label" | "disabled" | "onClick" | "type"
+    "aria-busy" | "aria-describedby" | "aria-label" | "disabled" | "type"
   >;
 
 function action(
@@ -21,7 +22,7 @@ function action(
 
   if (href) {
     return (
-      <Link className={classes} href={href}>
+      <Link className={classes} href={href} onClick={props.onClick}>
         {children}
       </Link>
     );

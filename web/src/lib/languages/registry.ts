@@ -4,7 +4,12 @@ export type LanguageCode = (typeof LANGUAGE_CODES)[number];
 export const UI_LOCALES = ["fr", "en"] as const;
 export type UiLocale = (typeof UI_LOCALES)[number];
 
-export const CAPABILITY_STATUSES = ["available", "experimental", "coming_soon"] as const;
+export const CAPABILITY_STATUSES = [
+  "available",
+  "experimental",
+  "coming_soon",
+  "unavailable",
+] as const;
 export type CapabilityStatus = (typeof CAPABILITY_STATUSES)[number];
 
 export type LanguageCapability = "interface" | "asr" | "learning";
@@ -33,8 +38,8 @@ export const LANGUAGE_REGISTRY: Readonly<Record<LanguageCode, LanguageDefinition
     asr: "experimental",
     learning: "coming_soon",
     translationTargets: {
-      en: "coming_soon",
-      dyu: "coming_soon",
+      en: "experimental",
+      dyu: "experimental",
     },
   },
   en: {
@@ -44,8 +49,8 @@ export const LANGUAGE_REGISTRY: Readonly<Record<LanguageCode, LanguageDefinition
     asr: "experimental",
     learning: "coming_soon",
     translationTargets: {
-      fr: "coming_soon",
-      dyu: "coming_soon",
+      fr: "experimental",
+      dyu: "experimental",
     },
   },
   dyu: {
@@ -55,8 +60,8 @@ export const LANGUAGE_REGISTRY: Readonly<Record<LanguageCode, LanguageDefinition
     asr: "experimental",
     learning: "coming_soon",
     translationTargets: {
-      fr: "coming_soon",
-      en: "coming_soon",
+      fr: "experimental",
+      en: "experimental",
     },
   },
 };

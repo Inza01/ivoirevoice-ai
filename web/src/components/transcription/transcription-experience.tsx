@@ -10,11 +10,10 @@ import { LanguageSelector } from "@/components/ui/language-selector";
 import { useI18n } from "@/i18n/provider";
 import type {
   CreateTranscriptionInput,
-  LanguagesResponse,
-  ModelsResponse,
   PublicLanguage,
   PublicModel,
   TranscriptionResponse,
+  TranslationCapability,
 } from "@/lib/api/contracts";
 import {
   ApiClientError,
@@ -23,11 +22,13 @@ import {
   type PublicErrorCode,
 } from "@/lib/api/client";
 import { getLanguageName, type LanguageCode } from "@/lib/languages/registry";
+import { storeTranslationHandoff } from "@/lib/translation/handoff";
 
 export type TranscriptionApi = Pick<
   IvoireVoiceApiClient,
   "createTranscription" | "listLanguages" | "listModels"
->;
+> &
+  Partial<Pick<IvoireVoiceApiClient, "listTranslationCapabilities">>;
 
 type DiscoveryState = "loading" | "ready" | "error";
 export type TranscriptionExperienceState = "idle" | "ready" | "processing" | "success" | "error";
@@ -53,6 +54,9 @@ export function TranscriptionExperience({ client }: TranscriptionExperienceProps
   const [discovery, setDiscovery] = useState<DiscoveryState>("loading");
   const [languages, setLanguages] = useState<readonly PublicLanguage[]>([]);
   const [models, setModels] = useState<readonly PublicModel[]>([]);
+  const [translationCapabilities, setTranslationCapabilities] = useState<
+    readonly TranslationCapability[]
+  >([]);
   const [file, setFile] = useState<File | null>(null);
   const [language, setLanguage] = useState<LanguageCode>("dyu");
   const [modelId, setModelId] = useState("");
@@ -64,8 +68,15 @@ export function TranscriptionExperience({ client }: TranscriptionExperienceProps
     const controller = new AbortController();
     let active = true;
 
-    void Promise.all([api.listLanguages(controller.signal), api.listModels(controller.signal)])
-      .then(([languageResponse, modelResponse]: [LanguagesResponse, ModelsResponse]) => {
+    const translationDiscovery = api.listTranslationCapabilities
+      ? api.listTranslationCapabilities(controller.signal)
+      : Promise.resolve({ capabilities: [], max_text_characters: 2000 });
+    void Promise.all([
+      api.listLanguages(controller.signal),
+      api.listModels(controller.signal),
+      translationDiscovery,
+    ])
+      .then(([languageResponse, modelResponse, translationResponse]) => {
         if (!active) return;
         const usableLanguages = languageResponse.languages.filter((item) => isUsable(item.asr));
         const usableModels = modelResponse.models.filter((item) => isUsable(item.status));
@@ -78,6 +89,11 @@ export function TranscriptionExperience({ client }: TranscriptionExperienceProps
         );
         setLanguages(usableLanguages);
         setModels(usableModels);
+        setTranslationCapabilities(
+          translationResponse.capabilities.filter(
+            (item) => item.status === "available" || item.status === "experimental",
+          ),
+        );
         setLanguage(preferredLanguage);
         setModelId(firstCompatible?.id ?? "");
         setDiscovery("ready");
@@ -193,6 +209,9 @@ export function TranscriptionExperience({ client }: TranscriptionExperienceProps
     : "";
   const controlsDisabled = discovery !== "ready" || state === "processing";
   const canSubmit = Boolean(file && modelId && compatibleModels.length && !controlsDisabled);
+  const canTranslateResult = Boolean(
+    result && translationCapabilities.some((item) => item.source_language === result.language),
+  );
 
   return (
     <div className="page-shell workspace-grid">
@@ -307,7 +326,23 @@ export function TranscriptionExperience({ client }: TranscriptionExperienceProps
           <h2 id="transcription-result-title">{messages.transcribe.resultTitle}</h2>
         </div>
         {state === "success" && result ? (
-          <TranscriptionResult modelLabel={modelLabel} onClear={clear} result={result} />
+          <TranscriptionResult
+            canTranslate={canTranslateResult}
+            modelLabel={modelLabel}
+            onClear={clear}
+            onTranslate={() => {
+              if (!result || !canTranslateResult) return;
+              if (
+                !storeTranslationHandoff({
+                  sourceLanguage: result.language,
+                  text: result.text ?? "",
+                })
+              ) {
+                return;
+              }
+            }}
+            result={result}
+          />
         ) : null}
         {state === "error" ? (
           <div className="result-error" ref={errorRef} role="alert" tabIndex={-1}>

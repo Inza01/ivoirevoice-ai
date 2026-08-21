@@ -642,6 +642,11 @@ select:disabled {
   color: #334155;
 }
 
+.status-unavailable {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
 .text-link {
   align-items: center;
   color: var(--primary-active);
@@ -1140,6 +1145,25 @@ progress::-moz-progress-bar {
 .translation-provider-note,
 .pronunciation-note {
   margin-top: 1rem;
+}
+
+.translation-feedback {
+  min-height: 3rem;
+}
+
+.translation-result-meta {
+  background: var(--warning-soft);
+  border-left: 3px solid var(--warning);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 1rem;
+  padding: 1rem;
+}
+
+.translation-result-meta p,
+.translation-feedback > p {
+  margin: 0;
 }
 
 .swap-control button {

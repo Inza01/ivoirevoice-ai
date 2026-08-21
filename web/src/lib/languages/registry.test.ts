@@ -31,11 +31,11 @@ describe("language registry", () => {
     }
   });
 
-  it("does not simulate or advertise any translation pair", () => {
+  it("labels every provider-backed direction as experimental", () => {
     for (const source of LANGUAGE_CODES) {
       for (const target of LANGUAGE_CODES) {
         const status = getTranslationStatus(source, target);
-        expect(status).toBe(source === target ? null : "coming_soon");
+        expect(status).toBe(source === target ? null : "experimental");
       }
     }
   });

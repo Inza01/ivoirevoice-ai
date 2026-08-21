@@ -28,7 +28,12 @@ type PublicErrorCode =
   | "not_found"
   | "payload_too_large"
   | "service_unavailable"
+  | "text_too_long"
   | "transcription_failed"
+  | "translation_direction_unavailable"
+  | "translation_failed"
+  | "translation_provider_unavailable"
+  | "translation_timeout"
   | "unknown_language"
   | "unknown_model"
   | "unsupported_audio"
@@ -41,7 +46,12 @@ const FORWARDED_BACKEND_CODES = new Set<PublicErrorCode>([
   "not_found",
   "payload_too_large",
   "service_unavailable",
+  "text_too_long",
   "transcription_failed",
+  "translation_direction_unavailable",
+  "translation_failed",
+  "translation_provider_unavailable",
+  "translation_timeout",
   "unknown_language",
   "unknown_model",
   "unsupported_audio",
@@ -64,6 +74,9 @@ function contractFor(path: readonly string[]): Contract | null {
   if (joined === "api/health") return { backendPath: "/api/health", method: "GET" };
   if (joined === "api/v1/models") return { backendPath: "/api/v1/models", method: "GET" };
   if (joined === "api/v1/languages") return { backendPath: "/api/v1/languages", method: "GET" };
+  if (joined === "api/v1/translation-capabilities") {
+    return { backendPath: "/api/v1/translation-capabilities", method: "GET" };
+  }
   if (joined === "api/v1/transcriptions") {
     return {
       backendPath: "/api/v1/transcriptions",
@@ -260,7 +273,10 @@ async function proxy(request: Request, context: ProxyContext): Promise<Response>
       return publicError(500, "service_unavailable");
     }
     if (!contentTypeMatches(request, contract.requestMediaType)) {
-      return publicError(415, "unsupported_audio");
+      return publicError(
+        415,
+        contract.requestMediaType === "application/json" ? "invalid_request" : "unsupported_audio",
+      );
     }
     const declaredLength = parseContentLength(request, contract.requestLimitBytes);
     if (declaredLength instanceof Response) return declaredLength;

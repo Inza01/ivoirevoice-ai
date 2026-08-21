@@ -1,7 +1,7 @@
 import type { CapabilityStatus, LanguageCode } from "@/lib/languages/registry";
 
 export type TranscriptionStatus = "queued" | "processing" | "completed" | "failed";
-export type TranslationStatus = "queued" | "processing" | "completed" | "failed";
+export type TranslationStatus = "completed";
 
 export interface HealthResponse {
   readonly status: "ok";
@@ -62,6 +62,19 @@ export interface CreateTranslationInput {
   readonly text: string;
   readonly sourceLanguage: LanguageCode;
   readonly targetLanguage: LanguageCode;
+  readonly signal?: AbortSignal;
+}
+
+export interface TranslationCapability {
+  readonly source_language: LanguageCode;
+  readonly target_language: LanguageCode;
+  readonly provider_id: string;
+  readonly status: CapabilityStatus;
+}
+
+export interface TranslationCapabilitiesResponse {
+  readonly capabilities: readonly TranslationCapability[];
+  readonly max_text_characters: number;
 }
 
 export interface TranslationResponse {
@@ -69,7 +82,10 @@ export interface TranslationResponse {
   readonly status: TranslationStatus;
   readonly source_language: LanguageCode;
   readonly target_language: LanguageCode;
-  readonly translated_text?: string;
-  readonly provider_id?: string;
-  readonly expires_at?: string;
+  readonly translated_text: string;
+  readonly provider_id: string;
+  readonly model: string;
+  readonly reliability: CapabilityStatus;
+  readonly experimental: boolean;
+  readonly processing_seconds: number;
 }

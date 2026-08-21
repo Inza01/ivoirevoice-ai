@@ -105,7 +105,7 @@ describe("IvoireVoiceApiClient", () => {
     expect(calls).toBe(0);
   });
 
-  it("defines a translation contract without simulating a provider", async () => {
+  it("validates a completed experimental translation contract", async () => {
     let requestedUrl = "";
     let requestInit: RequestInit | undefined;
     const client = new IvoireVoiceApiClient(async (input, init) => {
@@ -114,9 +114,15 @@ describe("IvoireVoiceApiClient", () => {
       return new Response(
         JSON.stringify({
           id: "translation_1",
-          status: "queued",
+          status: "completed",
           source_language: "fr",
           target_language: "dyu",
+          translated_text: "Résultat synthétique",
+          provider_id: "nllb_provider",
+          model: "facebook/nllb-public",
+          reliability: "experimental",
+          experimental: true,
+          processing_seconds: 0.4,
         }),
         { headers: { "Content-Type": "application/json" } },
       );
@@ -128,7 +134,7 @@ describe("IvoireVoiceApiClient", () => {
         sourceLanguage: "fr",
         targetLanguage: "dyu",
       }),
-    ).resolves.toMatchObject({ status: "queued" });
+    ).resolves.toMatchObject({ status: "completed", reliability: "experimental" });
 
     expect(requestedUrl).toBe(`${BACKEND_PROXY_PATH}/api/v1/translations`);
     expect(requestInit).toMatchObject({ method: "POST" });
@@ -136,6 +142,29 @@ describe("IvoireVoiceApiClient", () => {
       text: "Texte synthétique",
       source_language: "fr",
       target_language: "dyu",
+    });
+  });
+
+  it("validates translation capability discovery at runtime", async () => {
+    const client = new IvoireVoiceApiClient(
+      async () =>
+        new Response(
+          JSON.stringify({
+            capabilities: [
+              {
+                source_language: "fr",
+                target_language: "en",
+                provider_id: "nllb_provider",
+                status: "experimental",
+              },
+            ],
+            max_text_characters: 2000,
+          }),
+          { headers: { "Content-Type": "application/json" } },
+        ),
+    );
+    await expect(client.listTranslationCapabilities()).resolves.toMatchObject({
+      max_text_characters: 2000,
     });
   });
 

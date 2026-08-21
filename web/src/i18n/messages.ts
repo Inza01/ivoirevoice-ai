@@ -56,6 +56,11 @@ export interface MessageCatalog {
     readonly unknownModel: string;
     readonly copyFailed: string;
     readonly microphoneDenied: string;
+    readonly textTooLong: string;
+    readonly translationDirectionUnavailable: string;
+    readonly translationProviderUnavailable: string;
+    readonly translationFailed: string;
+    readonly translationTimeout: string;
   };
   readonly footer: {
     readonly description: string;
@@ -152,6 +157,20 @@ export interface MessageCatalog {
     readonly action: string;
     readonly listen: string;
     readonly providerNotice: string;
+    readonly discoveryLoading: string;
+    readonly discoveryError: string;
+    readonly experimentalNotice: string;
+    readonly characterLimit: string;
+    readonly readyTitle: string;
+    readonly readyDescription: string;
+    readonly processingTitle: string;
+    readonly processingDescription: string;
+    readonly resultEmptyTitle: string;
+    readonly resultEmptyDescription: string;
+    readonly successTitle: string;
+    readonly copySuccess: string;
+    readonly privacyNotice: string;
+    readonly providerLabel: string;
   };
   readonly learn: {
     readonly eyebrow: string;
@@ -307,6 +326,7 @@ export const MESSAGES: Readonly<Record<UiLocale, MessageCatalog>> = {
       available: "Disponible",
       experimental: "Expérimental",
       coming_soon: "Bientôt disponible",
+      unavailable: "Indisponible",
     },
     common: {
       backHome: "Retour à l'accueil",
@@ -344,6 +364,11 @@ export const MESSAGES: Readonly<Record<UiLocale, MessageCatalog>> = {
       unknownModel: "Le modèle choisi n'est pas reconnu par le service.",
       copyFailed: "Impossible de copier le texte. Sélectionnez-le manuellement.",
       microphoneDenied: "L'accès au microphone a été refusé.",
+      textTooLong: "Le texte dépasse la taille autorisée.",
+      translationDirectionUnavailable: "Cette direction de traduction est indisponible.",
+      translationProviderUnavailable: "Le fournisseur de traduction est indisponible.",
+      translationFailed: "La traduction a échoué. Vous pouvez réessayer.",
+      translationTimeout: "La traduction a dépassé le délai autorisé.",
     },
     footer: {
       description: "Une plateforme pour écouter, transcrire et apprendre.",
@@ -436,7 +461,7 @@ export const MESSAGES: Readonly<Record<UiLocale, MessageCatalog>> = {
       eyebrow: "Texte vers texte",
       title: "Traduire un texte",
       description: "Choisissez explicitement une langue source et une langue cible.",
-      comingSoonNotice: "Aucun moteur de traduction n'est encore intégré ou validé.",
+      comingSoonNotice: "Les directions affichées utilisent un moteur de recherche expérimental.",
       sourcePlaceholder: "Saisissez le texte source.",
       targetPlaceholder: "La traduction apparaîtra ici lorsqu'un service sera disponible.",
       useTranscription: "Utiliser une transcription",
@@ -444,6 +469,22 @@ export const MESSAGES: Readonly<Record<UiLocale, MessageCatalog>> = {
       action: "Traduire",
       listen: "Écouter",
       providerNotice: "Le fournisseur et le statut seront indiqués avec chaque résultat.",
+      discoveryLoading: "Chargement des directions de traduction.",
+      discoveryError: "Impossible de charger les capacités de traduction.",
+      experimentalNotice:
+        "Traduction expérimentale : faites vérifier tout résultat important par un expert.",
+      characterLimit: "caractères maximum",
+      readyTitle: "Texte prêt",
+      readyDescription: "Choisissez une direction prise en charge, puis lancez la traduction.",
+      processingTitle: "Traduction en cours",
+      processingDescription: "Le texte est traité sans être conservé.",
+      resultEmptyTitle: "Votre traduction apparaîtra ici",
+      resultEmptyDescription: "Aucun texte n'a encore été envoyé au fournisseur.",
+      successTitle: "Traduction terminée",
+      copySuccess: "Traduction copiée.",
+      privacyNotice:
+        "Le texte et sa traduction ne sont ni conservés ni utilisés pour l'entraînement.",
+      providerLabel: "Fournisseur",
     },
     learn: {
       eyebrow: "Apprentissage",
@@ -600,6 +641,7 @@ export const MESSAGES: Readonly<Record<UiLocale, MessageCatalog>> = {
       available: "Available",
       experimental: "Experimental",
       coming_soon: "Coming soon",
+      unavailable: "Unavailable",
     },
     common: {
       backHome: "Back to home",
@@ -637,6 +679,11 @@ export const MESSAGES: Readonly<Record<UiLocale, MessageCatalog>> = {
       unknownModel: "The selected model is not recognized by the service.",
       copyFailed: "The text could not be copied. Select it manually instead.",
       microphoneDenied: "Microphone access was denied.",
+      textTooLong: "The text exceeds the allowed size.",
+      translationDirectionUnavailable: "This translation direction is unavailable.",
+      translationProviderUnavailable: "The translation provider is unavailable.",
+      translationFailed: "Translation failed. You can try again.",
+      translationTimeout: "Translation exceeded the allowed time.",
     },
     footer: {
       description: "A platform for listening, transcribing, and learning.",
@@ -727,7 +774,7 @@ export const MESSAGES: Readonly<Record<UiLocale, MessageCatalog>> = {
       eyebrow: "Text to text",
       title: "Translate text",
       description: "Explicitly choose a source language and a target language.",
-      comingSoonNotice: "No translation engine has been integrated or validated yet.",
+      comingSoonNotice: "Displayed directions use an experimental research engine.",
       sourcePlaceholder: "Enter the source text.",
       targetPlaceholder: "The translation will appear here when a service is available.",
       useTranscription: "Use a transcription",
@@ -735,6 +782,21 @@ export const MESSAGES: Readonly<Record<UiLocale, MessageCatalog>> = {
       action: "Translate",
       listen: "Listen",
       providerNotice: "The provider and status will be shown with every result.",
+      discoveryLoading: "Loading translation directions.",
+      discoveryError: "The translation capabilities could not be loaded.",
+      experimentalNotice:
+        "Experimental translation: have any important result reviewed by an expert.",
+      characterLimit: "maximum characters",
+      readyTitle: "Text ready",
+      readyDescription: "Choose a supported direction, then start translation.",
+      processingTitle: "Translation in progress",
+      processingDescription: "The text is processed without being retained.",
+      resultEmptyTitle: "Your translation will appear here",
+      resultEmptyDescription: "No text has been sent to the provider yet.",
+      successTitle: "Translation complete",
+      copySuccess: "Translation copied.",
+      privacyNotice: "The text and translation are not retained or used for training.",
+      providerLabel: "Provider",
     },
     learn: {
       eyebrow: "Learning",
