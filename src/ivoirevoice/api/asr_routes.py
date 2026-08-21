@@ -9,7 +9,7 @@ from contextlib import suppress
 from dataclasses import dataclass
 from functools import partial
 from time import perf_counter
-from typing import Annotated, cast
+from typing import Annotated, Literal, cast
 from uuid import uuid4
 
 from fastapi import APIRouter, File, Form, Request, UploadFile
@@ -62,6 +62,7 @@ class ASRAPIServices:
     transcription: TranscriptionService
     uploads: SecureUploadStager
     language_codes: tuple[str, ...]
+    translation_targets: dict[str, dict[str, str]] | None = None
 
 
 def build_asr_api_services(config: AppConfig) -> ASRAPIServices:
@@ -166,7 +167,10 @@ def _failure(
     )
 
 
-def _public_languages(language_codes: tuple[str, ...]) -> list[PublicLanguage]:
+def _public_languages(
+    language_codes: tuple[str, ...],
+    translation_targets: dict[str, dict[str, str]] | None,
+) -> list[PublicLanguage]:
     return [
         PublicLanguage(
             code=cast(LanguageCode, code),
@@ -174,7 +178,12 @@ def _public_languages(language_codes: tuple[str, ...]) -> list[PublicLanguage]:
             asr="experimental",
             learning="coming_soon",
             translation_targets={
-                target: "coming_soon" for target in language_codes if target != code
+                target: cast(
+                    Literal["available", "experimental", "coming_soon", "unavailable"],
+                    (translation_targets or {}).get(code, {}).get(target, "coming_soon"),
+                )
+                for target in language_codes
+                if target != code
             },
         )
         for code in language_codes
@@ -204,7 +213,9 @@ def create_asr_router(services: ASRAPIServices) -> APIRouter:
 
     @router.get("/api/v1/languages", response_model=LanguagesResponse, tags=["discovery"])
     async def languages() -> LanguagesResponse:
-        return LanguagesResponse(languages=_public_languages(services.language_codes))
+        return LanguagesResponse(
+            languages=_public_languages(services.language_codes, services.translation_targets)
+        )
 
     @router.get("/api/v1/models", response_model=PublicModelsResponse, tags=["discovery"])
     async def models() -> PublicModelsResponse:
