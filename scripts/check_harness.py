@@ -51,8 +51,9 @@ ALLOWED_DEPENDENCIES: Mapping[str, frozenset[str]] = {
     "exceptions": frozenset(),
     "logging_config": frozenset(),
     "models": frozenset({"exceptions"}),
-    "services": frozenset({"data", "evaluation", "exceptions", "models"}),
+    "services": frozenset({"data", "evaluation", "exceptions", "models", "translation"}),
     "training": frozenset({"data", "evaluation", "exceptions", "models"}),
+    "translation": frozenset({"exceptions"}),
     "ui": frozenset({"exceptions", "services"}),
 }
 
