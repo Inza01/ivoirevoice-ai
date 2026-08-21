@@ -16,6 +16,10 @@
 - liveness and discovery never create a backend or initialize CUDA;
 - one inference lock per process prevents concurrent model residency;
 - public API errors remain stable and omit backend messages and private paths.
+- translation capabilities never load weights; executable directions resolve
+  exactly once with no pivot or language fallback;
+- each translation request unloads its provider and never persists source or
+  translated text.
 
 ## Feedback loops
 
@@ -39,6 +43,12 @@ The web-ASR adapter emits metadata-only request events containing a generated
 request ID, public model ID, language, elapsed time, status and safe error code.
 It deliberately omits audio, original filename, temporary path, transcription,
 backend exception and model path.
+
+The translation adapter emits the same class of metadata-only event with a
+public provider ID, canonical source/target codes, duration and safe error
+code. Its 30-second HTTP timeout stops waiting but cannot forcibly terminate a
+running Python inference thread; the bounded worker-queue replacement is
+tracked as technical debt.
 
 ## Recovery
 

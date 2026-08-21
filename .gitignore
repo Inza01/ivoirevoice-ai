@@ -65,6 +65,16 @@ Thumbs.db
 /transformers_cache/
 /torch_cache/
 
+# Données de traduction : structure publique seulement, aucun contenu.
+/translation_data/raw/*
+!/translation_data/raw/.gitignore
+/translation_data/validated/*
+!/translation_data/validated/.gitignore
+/translation_data/parallel/*
+!/translation_data/parallel/.gitignore
+/translation_data/evaluation/*
+!/translation_data/evaluation/.gitignore
+
 # Rapports locaux contenant des références ou prédictions privées
 /reports/data/manual_validation_annotations.json
 /reports/data/manual_validation_report.md

@@ -13,6 +13,7 @@ known gap changes.
 | Gradio UI | B+ | offline construction tests, benchmark separation | Gradio 6 deprecations |
 | FastAPI | B+ | versioned discovery/transcription contracts, bounded temporary uploads, injected offline tests | real-model language smoke remains host-only |
 | Web platform | B+ | strict TypeScript, runtime contract validation, accessible ASR states and safe exports | browser E2E and public-runtime hardening remain open |
+| Translation | B- | provider port, exact mappings/capabilities, pinned local-only NLLB adapter, safe API and synthetic tests | no real-model smoke, licensed parallel benchmark or human quality evidence |
 | Repository harness | A- | agent map, knowledge map, CI, structural checks | freshness remains partly review-based |
 
 ## Required evidence

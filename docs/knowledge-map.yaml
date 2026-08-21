@@ -8,6 +8,8 @@ entrypoints:
   architecture: docs/architecture.md
   phase2_architecture: docs/phase2_architecture.md
   asr_web_integration: docs/asr-web-integration.md
+  translation_architecture: docs/translation_architecture.md
+  translation_evaluation: docs/translation_evaluation_protocol.md
   design_system: docs/design-system.md
   security: docs/SECURITY.md
   reliability: docs/RELIABILITY.md
@@ -23,6 +25,10 @@ domains:
     source: src/ivoirevoice/models
     tests: tests/unit/test_whisper_backend.py
     docs: docs/model_card.md
+  translation:
+    source: src/ivoirevoice/translation
+    tests: tests/unit/translation
+    docs: docs/translation_architecture.md
   evaluation:
     source: src/ivoirevoice/evaluation
     tests: tests/unit/evaluation

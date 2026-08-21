@@ -49,9 +49,9 @@ local frozen model                ASR / translation / learning ports
 ```
 
 Le chemin de gauche reste l'interface de comparaison historique. Le chemin de
-droite raccorde désormais la transcription unitaire à la même frontière de
-service, avec un upload éphémère et des états honnêtes `experimental`. La
-traduction, l'apprentissage et la communauté restent `coming_soon`.
+droite raccorde la transcription unitaire et la traduction provider-backed à
+des frontières de service distinctes, avec des états honnêtes `experimental`.
+L'apprentissage et la communauté restent `coming_soon`.
 
 Frontières obligatoires :
 
@@ -61,8 +61,9 @@ Frontières obligatoires :
 - FastAPI orchestre les services applicatifs et ne contient pas de logique ML ;
 - aucune route Phase 2 n'importe `training/` ou une voie final-holdout ;
 - uploads utilisateur et données ML utilisent des espaces de stockage séparés ;
-- la traduction dépend d'un futur `TranslationProvider` explicite et ne doit
-  jamais être simulée ;
+- la traduction dépend du `TranslationProvider` explicite de Phase 2B ; son
+  adaptateur NLLB local reste expérimental et ne doit jamais être présenté comme
+  validé ;
 - le code Dioula canonique reste `dyu` dans les contrats techniques.
 
 L'intégration ASR web conserve les routes FastAPI historiques pour
@@ -74,6 +75,13 @@ MIME, signature et décodage, puis supprimée immédiatement. Le service
 sérialise `load / transcribe / unload` afin de ne garder qu'un modèle actif par
 processus. Les détails sont dans le
 [contrat d'intégration ASR web](asr-web-integration.md).
+
+La traduction ajoute `/api/v1/translation-capabilities` et
+`/api/v1/translations`. Le registre résout une direction exacte, puis
+`TranslationService` sérialise `load / translate / unload`. La limite est de
+2 000 caractères et 30 secondes. Le texte n'est pas persisté ni journalisé ;
+le fournisseur local n'effectue aucun téléchargement. Les détails sont dans
+[l'architecture de traduction](translation_architecture.md).
 
 L'architecture cible, le contrat produit et les règles visuelles sont détaillés
 respectivement dans [l'architecture Phase 2](phase2_architecture.md), le

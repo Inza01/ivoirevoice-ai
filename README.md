@@ -10,9 +10,9 @@ industrial-ready transcription service.
 
 An isolated Phase 2 web platform lives under `web/` and coexists with the local
 Gradio demo. Its transcription page is connected to a versioned local FastAPI
-adapter and the existing ASR service. Translation, learning content,
-authentication and persistence remain unavailable or explicitly
-`coming_soon`.
+adapter and the existing ASR service. Text translation now has a local-only
+NLLB research adapter and remains explicitly `experimental`; learning content,
+authentication and persistence remain `coming_soon`.
 
 > **Résumé en français —** IvoireVoice AI est un démonstrateur local de
 > transcription français–dioula. Il compare Whisper Tiny, Whisper Small et un
@@ -73,12 +73,14 @@ model/language discovery and a protected temporary-upload flow.
 
 The browser never loads a model and the web bundle never reads a checkpoint,
 corpus, manifest or private artifact. ASR remains labelled `experimental`;
-translation, learning, pronunciation, account and community flows remain
-visibly `coming_soon`, and no placeholder produces a simulated result.
+translation is connected through an experimental provider contract, while
+learning, pronunciation, account and community flows remain visibly
+`coming_soon`. No placeholder produces a simulated result.
 
 See the [Phase 2 architecture](docs/phase2_architecture.md),
 [platform product contract](docs/product-specs/language-learning-platform.md),
-[ASR web integration](docs/asr-web-integration.md) and
+[ASR web integration](docs/asr-web-integration.md),
+[translation architecture](docs/translation_architecture.md) and
 [design system](docs/design-system.md).
 
 ## Models actually used
@@ -412,12 +414,16 @@ The FastAPI adapter keeps `GET /health`, `GET /models` and `POST /transcribe`
 as legacy DummyBackend routes. The web platform uses the separate versioned
 contracts `GET /api/health`, `GET /api/v1/languages`, `GET /api/v1/models` and
 `POST /api/v1/transcriptions`, which reuse the real configured
-`TranscriptionService`.
+`TranscriptionService`. Translation uses `GET
+/api/v1/translation-capabilities` and `POST /api/v1/translations` through a
+separate provider-neutral service.
 
 Uploads are limited to 25 Mio and 30 seconds, validated by extension, MIME,
 binary signature and SoundFile decoding, stored under a random temporary name
 and removed immediately. Inference is serialized and lazy, then the backend is
-unloaded. No translation provider is implemented.
+unloaded. The translation adapter loads only an approved local NLLB copy with
+`local_files_only=True`; no model download occurs and missing weights return a
+safe provider-unavailable error.
 
 Run the local services in separate terminals:
 
@@ -503,8 +509,9 @@ source-data governance decision.
 - French evaluation has not yet been completed;
 - the Phase 2 web platform connects real ASR locally, but has no published
   French or English quality benchmark;
-- translation, authentication, a database and object storage are not
-  connected;
+- translation quality has not been evaluated and the NLLB research license
+  does not authorize a production/commercial claim;
+- authentication, a database and object storage are not connected;
 - the web runtime has no authentication, rate limiting or public-upload abuse
   controls and must remain local;
 - the Gradio interface is local and has no public authentication layer;
