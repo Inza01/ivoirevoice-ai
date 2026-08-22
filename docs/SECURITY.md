@@ -28,6 +28,8 @@ aggregates.
    the private backend origin or a checkpoint path.
 8. Uploaded audio is written under a random internal name in a private
    temporary directory, validated, processed once and deleted immediately.
+9. Phase 2B translation accepts bounded JSON through an allowlisted route,
+   resolves one exact provider direction and retains neither input nor output.
 
 ## Required controls
 
@@ -53,6 +55,14 @@ aggregates.
   error code and duration; never log audio, filename, path or transcription.
 - Keep `IVOIREVOICE_API__AUDIO_RETENTION=delete_immediately`; any other
   retention policy requires a new privacy and consent review.
+- Keep translation source text, output text and model prompts out of logs,
+  databases, reports and telemetry; log only request ID, canonical direction,
+  public provider ID, status, duration and safe error code.
+- Keep translation weights and caches outside Git. The NLLB adapter must use
+  its pinned revision with `local_files_only=True`; no API request may trigger a
+  model download.
+- Treat the one-shot browser transcription hand-off as ephemeral: store it in
+  session storage only, remove it on first read and never put text in a URL.
 
 ## Review triggers
 
@@ -73,3 +83,8 @@ authentication, authorization, rate limiting, abuse controls, explicit CORS
 where needed and production privacy-safe observability have been implemented
 and reviewed. The current same-origin proxy buffers a bounded multipart body
 and is acceptable only for the local MVP.
+
+The same local-only threat model applies to translation. The NLLB model card is
+research-only and CC-BY-NC-4.0, translation quality is not yet validated, and
+the process lock is not cross-worker. External providers require a separate
+review of secrets, consent, egress, retention and contracts before use.

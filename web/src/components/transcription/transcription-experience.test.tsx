@@ -73,6 +73,7 @@ const completed: TranscriptionResponse = {
 afterEach(() => {
   vi.restoreAllMocks();
   Reflect.deleteProperty(navigator, "clipboard");
+  window.sessionStorage.clear();
 });
 
 function client(overrides: Partial<TranscriptionApi> = {}): TranscriptionApi {
@@ -191,6 +192,38 @@ describe("TranscriptionExperience", () => {
     fireEvent.click(screen.getByRole("button", { name: "Effacer" }));
     expect(screen.queryByText("An bɛ taa.")).toBeNull();
     expect(screen.getByText("Votre transcription apparaîtra ici")).toBeInTheDocument();
+  });
+
+  it("routes an eligible transcription through a one-shot session handoff", async () => {
+    const api = client({
+      listTranslationCapabilities: vi.fn(async () => ({
+        capabilities: [
+          {
+            provider_id: "nllb_provider",
+            source_language: "dyu" as const,
+            status: "experimental" as const,
+            target_language: "fr" as const,
+          },
+        ],
+        max_text_characters: 2000,
+      })),
+    });
+    render(
+      <I18nProvider initialLocale="fr">
+        <TranscriptionExperience client={api} />
+      </I18nProvider>,
+    );
+    await selectAudio();
+    fireEvent.click(screen.getByRole("button", { name: "Transcrire" }));
+    await screen.findByText("An bɛ taa.");
+
+    const translate = screen.getByRole("link", { name: /Traduire cette transcription/ });
+    expect(translate).toHaveAttribute("href", "/translate?from=transcription");
+    fireEvent.click(translate);
+
+    expect(window.sessionStorage.getItem("ivoirevoice:translation-handoff:v1")).not.toContain(
+      "/home/",
+    );
   });
 
   it("supports a privacy-safe discovery retry", async () => {

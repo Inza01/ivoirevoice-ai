@@ -9,10 +9,10 @@ adaptation inspectable without presenting it as an industrial model.
 This remains the contract for the **Legacy Demo UI**. The
 [Phase 2 language-learning platform](language-learning-platform.md) introduces
 a separate web product foundation without replacing this demonstrator or
-expanding its validated ML claims. Until a versioned FastAPI service is
-explicitly connected and tested, the new web surface must present ASR,
-translation and learning workflows as `coming_soon`, placeholders or design
-contracts as documented by their actual capability state.
+expanding its validated ASR claims. The versioned web ASR workflow and the
+provider-neutral translation workflow are now connected. ASR and translation
+remain `experimental`; learning remains `coming_soon`. Translation provider
+support is not evidence of linguistic quality.
 
 ## Supported journeys
 

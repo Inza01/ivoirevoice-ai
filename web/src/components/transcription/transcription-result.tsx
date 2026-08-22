@@ -16,12 +16,20 @@ import {
 } from "@/lib/transcription/export";
 
 type TranscriptionResultProps = {
+  canTranslate: boolean;
   modelLabel: string;
   onClear: () => void;
+  onTranslate: () => void;
   result: TranscriptionResponse;
 };
 
-export function TranscriptionResult({ modelLabel, onClear, result }: TranscriptionResultProps) {
+export function TranscriptionResult({
+  canTranslate,
+  modelLabel,
+  onClear,
+  onTranslate,
+  result,
+}: TranscriptionResultProps) {
   const { locale, messages } = useI18n();
   const resultRef = useRef<HTMLDivElement>(null);
   const [copyState, setCopyState] = useState<"idle" | "copied" | "error">("idle");
@@ -117,9 +125,16 @@ export function TranscriptionResult({ modelLabel, onClear, result }: Transcripti
         </p>
       ) : null}
       <div className="translation-coming-soon">
-        <SecondaryButton disabled>
+        <SecondaryButton
+          disabled={!canTranslate || !text}
+          href={canTranslate && text ? "/translate?from=transcription" : undefined}
+          onClick={onTranslate}
+        >
           <Icon name="translate" />
-          {messages.transcribe.translateAction} — {messages.status.coming_soon}
+          {messages.transcribe.translateAction}
+          {canTranslate
+            ? ` — ${messages.status.experimental}`
+            : ` — ${messages.status.coming_soon}`}
         </SecondaryButton>
       </div>
       <p className="field-help">{messages.transcribe.deleteNotice}</p>

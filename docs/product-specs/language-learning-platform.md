@@ -7,6 +7,8 @@ première fondation web. Il complète, sans le remplacer, le
 [contrat du démonstrateur ASR local](mvp.md). Le démonstrateur Gradio reste
 l'interface de comparaison historique ; la page web Transcrire est désormais
 raccordée à une API FastAPI locale, sécurisée pour des uploads éphémères.
+La Phase 2B raccorde aussi une traduction NLLB locale de recherche : ses six
+directions sont `experimental` et ne constituent pas une validation linguistique.
 
 La Phase 2 fait évoluer IvoireVoice vers une plateforme multilingue réunissant
 transcription, traduction et apprentissage. Elle ne modifie ni le modèle gelé
@@ -661,8 +663,10 @@ Critères additionnels :
   participant ;
 - un seul modèle chargé à la fois par processus ;
 - copie et téléchargements TXT/JSON locaux, à champs explicitement autorisés ;
-- traduction toujours `coming_soon`, sans texte simulé ;
+- traduction provider-backed toujours `experimental`, sans résultat simulé ni
+  qualité Dioula revendiquée ;
 - aucun accès aux corpus, manifests, prédictions privées ou final holdout.
 
 Le contrat technique et les limites d'exploitation sont détaillés dans
-[l'intégration ASR web](../asr-web-integration.md).
+[l'intégration ASR web](../asr-web-integration.md) et dans
+[l'architecture de traduction](../translation_architecture.md).

@@ -65,14 +65,14 @@ export default function HomePage() {
       description: messages.home.translateDescription,
       href: "/translate",
       icon: "translate",
-      status: "coming_soon",
+      status: "experimental",
       title: messages.home.translateTitle,
     },
     {
       description: messages.home.learnDescription,
       href: "/learn",
       icon: "learn",
-      status: "coming_soon",
+      status: "experimental",
       title: messages.home.learnTitle,
     },
   ] as const;

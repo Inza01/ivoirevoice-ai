@@ -1,5 +1,12 @@
 # Architecture Phase 2 — plateforme linguistique IvoireVoice
 
+> **Mise à jour Phase 2B :** la frontière de traduction indépendante du
+> fournisseur et un adaptateur NLLB local expérimental sont maintenant
+> implémentés. Les six directions sont des déclarations de capacité, pas une
+> validation de qualité. Voir
+> [translation_architecture.md](translation_architecture.md). Les mentions
+> `coming_soon` plus bas décrivent le jalon Foundation initial.
+
 ## 1. Vision
 
 La Phase 2 fait évoluer le démonstrateur ASR local vers une plateforme web

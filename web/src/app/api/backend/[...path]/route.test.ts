@@ -51,6 +51,24 @@ describe("allowlisted backend route", () => {
     expect(init?.cache).toBe("no-store");
   });
 
+  it("allows only the translation capability discovery contract", async () => {
+    vi.stubEnv("IVOIREVOICE_API_INTERNAL_URL", BACKEND_ORIGIN);
+    const payload = { capabilities: [], max_text_characters: 2000 };
+    const backendFetch = vi.fn<typeof fetch>().mockResolvedValue(Response.json(payload));
+    vi.stubGlobal("fetch", backendFetch);
+
+    const response = await GET(
+      request("api/v1/translation-capabilities"),
+      context("api", "v1", "translation-capabilities"),
+    );
+
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual(payload);
+    expect(String(backendFetch.mock.calls[0]?.[0])).toBe(
+      `${BACKEND_ORIGIN}/api/v1/translation-capabilities`,
+    );
+  });
+
   it("returns a privacy-safe 404 without calling the backend for an unknown path", async () => {
     vi.stubEnv("IVOIREVOICE_API_INTERNAL_URL", BACKEND_ORIGIN);
     const backendFetch = vi.fn<typeof fetch>();
@@ -267,6 +285,39 @@ describe("allowlisted backend route", () => {
     expect(JSON.parse(publicBody)).toEqual({ error: { code: "service_unavailable" } });
     expect(publicBody).not.toContain("/home/");
     expect(publicBody).not.toContain("stack");
+  });
+
+  it("forwards only a safe translation provider error code", async () => {
+    vi.stubEnv("IVOIREVOICE_API_INTERNAL_URL", BACKEND_ORIGIN);
+    vi.stubGlobal(
+      "fetch",
+      vi.fn<typeof fetch>().mockResolvedValue(
+        Response.json(
+          {
+            error: {
+              code: "translation_provider_unavailable",
+              message: "failed at /home/private/model with secret prompt",
+            },
+          },
+          { status: 503 },
+        ),
+      ),
+    );
+
+    const response = await POST(
+      postRequest(
+        "api/v1/translations",
+        JSON.stringify({ text: "test", source_language: "fr", target_language: "en" }),
+        "application/json",
+      ),
+      context("api", "v1", "translations"),
+    );
+    const body = await response.text();
+
+    expect(response.status).toBe(502);
+    expect(JSON.parse(body)).toEqual({ error: { code: "translation_provider_unavailable" } });
+    expect(body).not.toContain("/home/");
+    expect(body).not.toContain("prompt");
   });
 
   it("forwards only an allowlisted model-language error code", async () => {

@@ -55,7 +55,8 @@ describe("message catalogs", () => {
     expect(getMessages("fr").status.coming_soon).not.toBe(getMessages("fr").status.available);
     expect(getMessages("en").status.coming_soon).toBe("Coming soon");
     expect(getMessages("fr").transcribe.integrationNotice).toContain("expérimentale");
-    expect(getMessages("en").translate.comingSoonNotice).toContain("No translation engine");
+    expect(getMessages("en").translate.comingSoonNotice).toContain("experimental");
+    expect(getMessages("fr").status.unavailable).toBe("Indisponible");
   });
 
   it("documents the bounded public upload policy in both locales", () => {

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 from collections.abc import Awaitable, Callable
+from dataclasses import replace
 from typing import Annotated, Literal
 from uuid import uuid4
 
@@ -23,6 +24,11 @@ from ivoirevoice.api.schemas import (
     ModelInfo,
     ModelsResponse,
     TranscriptionResponse,
+)
+from ivoirevoice.api.translation_routes import (
+    TranslationAPIServices,
+    build_translation_api_services,
+    create_translation_router,
 )
 from ivoirevoice.config import AppConfig, load_config
 from ivoirevoice.exceptions import (
@@ -60,16 +66,27 @@ def create_app(
     config: AppConfig | None = None,
     registry: ModelRegistry | None = None,
     asr_services: ASRAPIServices | None = None,
+    translation_services: TranslationAPIServices | None = None,
 ) -> FastAPI:
     """Build an application with injectable configuration and backend registry."""
 
     selected_config = config or load_config()
     selected_registry = registry or create_default_registry()
+    selected_translation_services = translation_services or build_translation_api_services()
     selected_asr_services = asr_services or build_asr_api_services(selected_config)
+    translation_targets: dict[str, dict[str, str]] = {}
+    for capability in selected_translation_services.translation.capabilities.capabilities:
+        translation_targets.setdefault(capability.source_language, {})[
+            capability.target_language
+        ] = capability.status
+    selected_asr_services = replace(
+        selected_asr_services,
+        translation_targets=translation_targets,
+    )
     application = FastAPI(
         title=selected_config.project.name,
         version=selected_config.project.version,
-        description="API locale IvoireVoice avec compatibilité legacy et ASR versionné.",
+        description="API locale IvoireVoice avec ASR et traduction versionnés.",
     )
 
     @application.middleware("http")
@@ -79,7 +96,10 @@ def create_app(
     ) -> Response:
         request_id = f"req_{uuid4().hex}"
         request.state.request_id = request_id
-        if request.method == "POST" and request.url.path == "/api/v1/transcriptions":
+        if request.method == "POST" and request.url.path in {
+            "/api/v1/transcriptions",
+            "/api/v1/translations",
+        }:
             raw_length = request.headers.get("Content-Length")
             if raw_length is None:
                 return _request_error_response(
@@ -95,12 +115,16 @@ def create_app(
                     message="La taille de la requête est invalide.",
                     request_id=request_id,
                 )
-            multipart_limit = selected_config.api.max_upload_size_bytes + 256 * 1024
-            if int(raw_length) > multipart_limit:
+            request_limit = (
+                selected_config.api.max_upload_size_bytes + 256 * 1024
+                if request.url.path == "/api/v1/transcriptions"
+                else selected_translation_services.catalog.max_text_characters * 4 + 2_048
+            )
+            if int(raw_length) > request_limit:
                 return _request_error_response(
                     status_code=413,
                     code="payload_too_large",
-                    message="Audio trop volumineux.",
+                    message="Requête trop volumineuse.",
                     request_id=request_id,
                 )
         response = await call_next(request)
@@ -251,6 +275,7 @@ def create_app(
         )
 
     application.include_router(create_asr_router(selected_asr_services))
+    application.include_router(create_translation_router(selected_translation_services))
     return application
 
 

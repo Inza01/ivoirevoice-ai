@@ -15,6 +15,10 @@ needed for a task.
   persistence and migration boundaries.
 - [ASR web integration](asr-web-integration.md): versioned HTTP contracts,
   temporary upload policy, model lifecycle and local runtime.
+- [Translation architecture](translation_architecture.md): provider contracts,
+  capabilities, language mappings and private runtime boundary.
+- [Translation evaluation](translation_evaluation_protocol.md): dedicated
+  development/test protocol and human review for six text directions.
 - [Design system](design-system.md): accessible visual and interaction rules
   for the new web platform.
 - [Core engineering beliefs](design-docs/core-beliefs.md): durable design

@@ -6,6 +6,7 @@ import type {
   LanguagesResponse,
   ModelsResponse,
   TranscriptionResponse,
+  TranslationCapabilitiesResponse,
   TranslationResponse,
 } from "@/lib/api/contracts";
 import {
@@ -28,7 +29,12 @@ export type PublicErrorCode =
   | "not_found"
   | "payload_too_large"
   | "service_unavailable"
+  | "text_too_long"
   | "transcription_failed"
+  | "translation_direction_unavailable"
+  | "translation_failed"
+  | "translation_provider_unavailable"
+  | "translation_timeout"
   | "unknown_language"
   | "unknown_model"
   | "unsupported_audio"
@@ -41,7 +47,12 @@ const FORWARDED_ERROR_CODES = new Set<PublicErrorCode>([
   "not_found",
   "payload_too_large",
   "service_unavailable",
+  "text_too_long",
   "transcription_failed",
+  "translation_direction_unavailable",
+  "translation_failed",
+  "translation_provider_unavailable",
+  "translation_timeout",
   "unknown_language",
   "unknown_model",
   "unsupported_audio",
@@ -211,14 +222,54 @@ function isTranslationResponse(value: unknown): value is TranslationResponse {
   if (!isRecord(value)) return false;
   return (
     isNonEmptyString(value.id) &&
-    ["queued", "processing", "completed", "failed"].includes(String(value.status)) &&
+    /^[A-Za-z0-9_-]{1,128}$/.test(value.id) &&
+    value.status === "completed" &&
     isLanguageCode(String(value.source_language)) &&
     isLanguageCode(String(value.target_language)) &&
     value.source_language !== value.target_language &&
-    isOptionalString(value.translated_text) &&
-    isOptionalString(value.provider_id) &&
-    isOptionalString(value.expires_at)
+    isNonEmptyString(value.translated_text) &&
+    isNonEmptyString(value.provider_id) &&
+    /^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$/.test(value.provider_id) &&
+    isNonEmptyString(value.model) &&
+    /^[A-Za-z0-9][A-Za-z0-9._-]{0,127}\/[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/.test(value.model) &&
+    isCapabilityStatus(value.reliability) &&
+    typeof value.experimental === "boolean" &&
+    isOptionalNonNegativeNumber(value.processing_seconds) &&
+    typeof value.processing_seconds === "number"
   );
+}
+
+function isTranslationCapabilitiesResponse(
+  value: unknown,
+): value is TranslationCapabilitiesResponse {
+  if (
+    !isRecord(value) ||
+    !Array.isArray(value.capabilities) ||
+    typeof value.max_text_characters !== "number" ||
+    !Number.isSafeInteger(value.max_text_characters) ||
+    value.max_text_characters <= 0 ||
+    value.max_text_characters > 10_000
+  ) {
+    return false;
+  }
+  const directions = new Set<string>();
+  return value.capabilities.every((capability: unknown) => {
+    if (
+      !isRecord(capability) ||
+      !isLanguageCode(String(capability.source_language)) ||
+      !isLanguageCode(String(capability.target_language)) ||
+      capability.source_language === capability.target_language ||
+      !isNonEmptyString(capability.provider_id) ||
+      !/^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$/.test(capability.provider_id) ||
+      !isCapabilityStatus(capability.status)
+    ) {
+      return false;
+    }
+    const direction = `${capability.source_language}->${capability.target_language}`;
+    if (directions.has(direction)) return false;
+    directions.add(direction);
+    return true;
+  });
 }
 
 async function readErrorCode(response: Response): Promise<string | null> {
@@ -286,6 +337,14 @@ export class IvoireVoiceApiClient {
     return this.#request<LanguagesResponse>("/api/v1/languages", isLanguagesResponse, { signal });
   }
 
+  listTranslationCapabilities(signal?: AbortSignal): Promise<TranslationCapabilitiesResponse> {
+    return this.#request<TranslationCapabilitiesResponse>(
+      "/api/v1/translation-capabilities",
+      isTranslationCapabilitiesResponse,
+      { signal },
+    );
+  }
+
   createTranscription(input: CreateTranscriptionInput): Promise<TranscriptionResponse> {
     const form = new FormData();
     form.append("audio", input.audio, input.filename);
@@ -325,6 +384,7 @@ export class IvoireVoiceApiClient {
         source_language: input.sourceLanguage,
         target_language: input.targetLanguage,
       }),
+      signal: input.signal,
     });
   }
 }
