@@ -1,0 +1,34 @@
+evaluation:
+  provider_id: nllb_200_distilled_600m
+  model_id: facebook/nllb-200-distilled-600M
+  model_revision: f8d333a098d19b4fd9a8b18f94170487ad3f821d
+  model_license: CC-BY-NC-4.0
+  device: cuda
+  confirmation: EVALUATE_PINNED_NLLB_ON_LICENSED_FLORES_DEV
+  dataset:
+    name: FLORES-200
+    split: dev
+    license: CC-BY-SA-4.0
+    source_url: https://dl.fbaipublicfiles.com/nllb/flores200_dataset.tar.gz
+    archive_sha256: b8b0b76783024b85797e5cc75064eb83fc5288b41e9654dabc7be6ae944011f6
+    root_environment_variable: IVOIREVOICE_TRANSLATION_EVALUATION_DIR
+    sample_count_per_direction: 100
+    selection_seed: 42
+    file_name: evaluation.jsonl
+  directions:
+    - fr->en
+    - en->fr
+    - fr->dyu
+    - dyu->fr
+    - en->dyu
+    - dyu->en
+  metrics:
+    bleu_tokenizer: 13a
+    chrf_character_order: 6
+    chrf_word_order: 0
+    chrf_beta: 2
+  output:
+    public_directory: reports/translation
+    private_directory_environment_variable: IVOIREVOICE_TRANSLATION_PRIVATE_OUTPUT_DIR
+    summary_json: baseline_summary.json
+    summary_markdown: baseline_summary.md

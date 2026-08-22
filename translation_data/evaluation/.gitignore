@@ -1,2 +1,8 @@
 *
 !.gitignore
+!fr_en/
+!en_fr/
+!fr_dyu/
+!dyu_fr/
+!en_dyu/
+!dyu_en/
