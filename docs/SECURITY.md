@@ -30,6 +30,8 @@ aggregates.
    temporary directory, validated, processed once and deleted immediately.
 9. Phase 2B translation accepts bounded JSON through an allowlisted route,
    resolves one exact provider direction and retains neither input nor output.
+10. Phase 2C translation evaluation reads only its dedicated licensed text
+    boundary; it cannot resolve ASR corpus, checkpoint or final-holdout roots.
 
 ## Required controls
 
@@ -61,6 +63,9 @@ aggregates.
 - Keep translation weights and caches outside Git. The NLLB adapter must use
   its pinned revision with `local_files_only=True`; no API request may trigger a
   model download.
+- Keep translation source/reference pairs, per-item predictions and reviewer
+  records under ignored `translation_data/` storage. Public evaluation reports
+  may contain only reviewed aggregates, fingerprints, provenance and counts.
 - Treat the one-shot browser transcription hand-off as ephemeral: store it in
   session storage only, remove it on first read and never put text in a URL.
 

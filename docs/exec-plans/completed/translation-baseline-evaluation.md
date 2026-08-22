@@ -2,7 +2,7 @@
 
 ## Status
 
-In progress on `feat/translation-baseline-evaluation` from merge commit
+Completed on `feat/translation-baseline-evaluation` from merge commit
 `5b45cf9`.
 
 ## Objective
@@ -51,15 +51,35 @@ model, or promoting any public capability beyond `experimental`.
 
 - [x] Confirm Phase 2B merge, clean synchronized main and feature branch.
 - [x] Audit license, disk, dependency and public-data availability.
-- [ ] Add data-layout, canonical contracts, metrics, runner and reports.
-- [ ] Add synthetic unit and integration tests.
-- [ ] Download only approved pinned model/data to ignored external storage.
-- [ ] Run host CUDA smoke and baseline evaluation.
-- [ ] Update documentation and aggregate results.
-- [ ] Run all repository, frontend and security gates.
-- [ ] Create explicit local commits without push.
+- [x] Add data-layout, canonical contracts, metrics, runner and reports.
+- [x] Add synthetic unit and integration tests.
+- [x] Download only approved pinned model/data to ignored external storage.
+- [x] Run host CUDA smoke and baseline evaluation.
+- [x] Update documentation and aggregate results.
+- [x] Run all repository, frontend and security gates.
+- [x] Create explicit local commits without push.
 
 ## Validation
 
-Exact commands, versions, counts, warnings and results will be recorded here
-after execution.
+- Pinned-model host smoke: CUDA available on NVIDIA GeForce RTX 5070 Ti Laptop
+  GPU; model loaded in 6.6064 seconds, one translation completed in 0.6754
+  seconds, and peak allocated VRAM was 2,388.51 MiB.
+- Frozen benchmark: 600 translations, 100 per direction, zero failures; model
+  load 4.6458 seconds, translation 191.1615 seconds, peak allocated VRAM
+  2,590.43 MiB.
+- Aggregate scores and their interpretation are recorded in
+  `docs/translation_baseline_results.md` and `reports/translation/`.
+- All direction decisions remain `NOT_EVALUATED`; qualified human review was
+  not conducted.
+- `make verify-fast`: passed; 48 Markdown documents and 69 Python modules were
+  checked, Ruff passed, and MyPy passed over 77 source files.
+- `pytest`: 272 passed with 19 known Gradio deprecation warnings.
+- `make web-verify`: Prettier, ESLint, TypeScript and production build passed;
+  Vitest reported 87 tests passed across 13 files.
+- `npm audit --audit-level=high`: 0 vulnerabilities.
+- `scripts/audit_repository.py`: passed over 285 publication candidates; the
+  largest candidate was the 302,024-byte frontend lockfile.
+- `git diff --check`: passed. Public report field/path checks passed, while the
+  six evaluation JSONL files and private prediction file remained ignored.
+- Implementation and tests were committed separately as `0242467` and
+  `ac3b10c`; aggregate results and final documentation use a third local commit.

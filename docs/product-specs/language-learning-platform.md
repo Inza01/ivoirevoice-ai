@@ -63,11 +63,11 @@ peut par exemple avoir un ASR expérimental et aucune traduction disponible.
 | ASR dioula (`dyu`) | Modèle final gelé raccordé localement via le service existant | `experimental` | Résultat réel, sans promesse hors du corpus observé |
 | ASR français (`fr`) | Baselines multilingues raccordées, sans évaluation française achevée | `experimental` | Ne pas promettre une qualité validée |
 | ASR anglais (`en`) | Baselines multilingues raccordées, sans benchmark anglais publié | `experimental` | Résultat réel local, qualité non validée |
-| Traduction français → dioula | Aucun fournisseur implémenté ou validé | `coming_soon` | Architecture seulement |
-| Traduction dioula → français | Aucun fournisseur implémenté ou validé | `coming_soon` | Architecture seulement |
-| Traduction anglais → dioula | Aucun fournisseur implémenté ou validé | `coming_soon` | Architecture seulement |
-| Traduction dioula → anglais | Aucun fournisseur implémenté ou validé | `coming_soon` | Architecture seulement |
-| Traduction français ↔ anglais | Aucun fournisseur intégré au projet | `coming_soon` | Ne pas déduire une disponibilité de capacités externes |
+| Traduction français → dioula | NLLB local et baseline FLORES automatique faible, sans revue humaine | `experimental` | Résultat réel de recherche, aucune promesse de qualité |
+| Traduction dioula → français | NLLB local et baseline FLORES automatique faible, sans revue humaine | `experimental` | Résultat réel de recherche, aucune promesse de qualité |
+| Traduction anglais → dioula | NLLB local et baseline FLORES automatique faible, sans revue humaine | `experimental` | Résultat réel de recherche, aucune promesse de qualité |
+| Traduction dioula → anglais | NLLB local et baseline FLORES automatique faible, sans revue humaine | `experimental` | Résultat réel de recherche, aucune promesse de qualité |
+| Traduction français ↔ anglais | NLLB local et scores FLORES automatiques, sans revue humaine | `experimental` | Usage local de recherche sous licence non commerciale |
 | Cours et leçons | Aucun contenu expertisé livré | `coming_soon` | Cartes `DEMO — À VALIDER PAR UN EXPERT LINGUISTIQUE` |
 | Exercices et progression | Architecture à construire | `coming_soon` | Démonstration d'interface sans score persistant |
 | Prononciation | Aucun scoring phonétique validé | `coming_soon` | Ne jamais afficher une note scientifique fictive |
