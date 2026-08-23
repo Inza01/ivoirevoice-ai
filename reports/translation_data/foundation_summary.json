@@ -1,0 +1,41 @@
+{
+  "contains_private_text": false,
+  "counts_by_direction": {
+    "en_dyu": 0,
+    "fr_dyu": 0
+  },
+  "counts_by_license_decision": {
+    "commercial_safe": 0,
+    "noncommercial_only": 0,
+    "quarantined": 0
+  },
+  "counts_by_quality_status": {
+    "accepted": 0,
+    "rejected": 0,
+    "review_required": 0
+  },
+  "counts_by_review_status": {
+    "approved": 0,
+    "needs_revision": 0,
+    "pending": 0,
+    "rejected": 0
+  },
+  "counts_by_split": {
+    "test": 0,
+    "train": 0,
+    "validation": 0
+  },
+  "counts_by_variety": {
+    "burkina_jula": 0,
+    "ivoirian_dioula": 0,
+    "unknown_manding": 0
+  },
+  "exact_duplicate_pairs": 0,
+  "final_test_sealed": false,
+  "language_mismatch_suspected": 0,
+  "near_duplicate_groups": 0,
+  "pair_count": 0,
+  "schema_version": 1,
+  "source_audit_entries": 13,
+  "status": "FOUNDATION_READY_NO_DATA_IMPORTED"
+}

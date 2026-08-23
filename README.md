@@ -431,6 +431,14 @@ published in [the translation baseline report](docs/translation_baseline_results
 Every direction remains `experimental` and quality remains `NOT_EVALUATED`
 until qualified human review is complete.
 
+Phase 2D adds a separate governed factory for a future licensed Ivorian-Dioula
+parallel corpus. It validates source admission, variety, provenance, lightweight
+Unicode normalization, duplicate/quality flags, pseudonymous human reviews,
+document-aware splits and an atomic `SEALED` final test. The factory currently
+contains zero real pairs: no public source was downloaded or promoted merely
+because it was accessible. See the [source governance](docs/translation_data_governance.md)
+and [operator protocol](docs/translation_corpus_protocol.md).
+
 Run the local services in separate terminals:
 
 ```bash

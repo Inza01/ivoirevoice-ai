@@ -22,6 +22,9 @@
   translated text.
 - translation evaluation validates all six frozen datasets before loading the
   model, runs directions sequentially and publishes reports atomically.
+- translation corpus freeze groups document/content/near overlaps, stages all
+  private manifests before one rename and refuses changed, partial or consumed
+  frozen decisions.
 
 ## Feedback loops
 
@@ -55,6 +58,11 @@ tracked as technical debt.
 The Phase 2C evaluator logs no sentence content. Its public report contains
 only dataset fingerprints, counts, automatic metrics and runtime aggregates;
 per-item predictions and human-review records remain in ignored local storage.
+
+The Phase 2D corpus tools emit only a stage, count and safe state. Detailed
+pairs, reviewer comments and receipt files stay under the external private root.
+Near duplicates are retained for review; failures do not delete an input or
+silently reassign a previously frozen test.
 
 ## Recovery
 
