@@ -425,6 +425,12 @@ unloaded. The translation adapter loads only an approved local NLLB copy with
 `local_files_only=True`; no model download occurs and missing weights return a
 safe provider-unavailable error.
 
+The Phase 2C research baseline evaluated the pinned NLLB adapter on 100
+licensed FLORES-200 `dev` pairs per direction. Aggregate BLEU/chrF evidence is
+published in [the translation baseline report](docs/translation_baseline_results.md).
+Every direction remains `experimental` and quality remains `NOT_EVALUATED`
+until qualified human review is complete.
+
 Run the local services in separate terminals:
 
 ```bash
@@ -509,8 +515,9 @@ source-data governance decision.
 - French evaluation has not yet been completed;
 - the Phase 2 web platform connects real ASR locally, but has no published
   French or English quality benchmark;
-- translation quality has not been evaluated and the NLLB research license
-  does not authorize a production/commercial claim;
+- translation has an automatic FLORES reproducibility baseline, but no
+  independent Ivorian Dioula benchmark or qualified human quality decision;
+- the NLLB research license does not authorize a production/commercial claim;
 - authentication, a database and object storage are not connected;
 - the web runtime has no authentication, rate limiting or public-upload abuse
   controls and must remain local;

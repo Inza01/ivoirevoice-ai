@@ -26,6 +26,11 @@ NPM ?= npm
 WEB_DIR ?= web
 API_HOST ?= 127.0.0.1
 API_PORT ?= 8000
+TRANSLATION_EVAL_CONFIG ?= configs/translation/baseline_evaluation.yaml
+TRANSLATION_EVAL_DIR ?= $(IVOIREVOICE_TRANSLATION_EVALUATION_DIR)
+TRANSLATION_MODEL_CACHE_DIR ?= $(IVOIREVOICE_TRANSLATION_MODEL_CACHE_DIR)
+TRANSLATION_PRIVATE_OUTPUT_DIR ?= $(IVOIREVOICE_TRANSLATION_PRIVATE_OUTPUT_DIR)
+CONFIRM_TRANSLATION_EVAL ?= $(IVOIREVOICE_CONFIRM_TRANSLATION_EVAL)
 
 .PHONY: setup install-dev lint format typecheck test compile audit-repository
 .PHONY: harness-check verify-fast verify
@@ -43,6 +48,7 @@ API_PORT ?= 8000
 .PHONY: full-finetune-refit
 .PHONY: final-holdout-preflight evaluate-final-holdout-refit-once
 .PHONY: evaluate-final-holdout-dy
+.PHONY: translation-eval
 
 setup:
 	$(PYTHON) -m venv $(VENV)
@@ -112,6 +118,16 @@ web: web-dev
 api:
 	$(VENV_BIN)/uvicorn ivoirevoice.api.app:app --reload \
 		--host $(API_HOST) --port $(API_PORT)
+
+translation-eval:
+	IVOIREVOICE_TRANSLATION_EVALUATION_DIR="$(TRANSLATION_EVAL_DIR)" \
+	IVOIREVOICE_TRANSLATION_MODEL_CACHE_DIR="$(TRANSLATION_MODEL_CACHE_DIR)" \
+	IVOIREVOICE_TRANSLATION_PRIVATE_OUTPUT_DIR="$(TRANSLATION_PRIVATE_OUTPUT_DIR)" \
+	IVOIREVOICE_CONFIRM_TRANSLATION_EVAL="$(CONFIRM_TRANSLATION_EVAL)" \
+	HF_HUB_OFFLINE="1" \
+	TRANSFORMERS_OFFLINE="1" \
+	$(VENV_PYTHON) -m ivoirevoice.services.translation_evaluation_runner \
+		--config $(TRANSLATION_EVAL_CONFIG)
 
 web-asr-smoke:
 	$(VENV_PYTHON) scripts/web_asr_smoke.py

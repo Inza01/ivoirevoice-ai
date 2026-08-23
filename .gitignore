@@ -74,11 +74,19 @@ Thumbs.db
 !/translation_data/parallel/.gitignore
 /translation_data/evaluation/*
 !/translation_data/evaluation/.gitignore
+!/translation_data/evaluation/fr_en/
+!/translation_data/evaluation/en_fr/
+!/translation_data/evaluation/fr_dyu/
+!/translation_data/evaluation/dyu_fr/
+!/translation_data/evaluation/en_dyu/
+!/translation_data/evaluation/dyu_en/
 
 # Rapports locaux contenant des références ou prédictions privées
 /reports/data/manual_validation_annotations.json
 /reports/data/manual_validation_report.md
 /reports/training/*predictions*.csv
+/reports/translation/private/
+/reports/translation/*_private.*
 
 # Poids, audios et médias privés/volumineux
 *.pt

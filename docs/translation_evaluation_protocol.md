@@ -4,8 +4,9 @@
 
 This protocol evaluates text translation independently from ASR. It must not use
 the ASR corpus, ASR validation set, historical pilot, final holdout, ASR
-predictions or ASR checkpoint metadata. The current Phase 2B implementation
-computes no translation quality metric.
+predictions or ASR checkpoint metadata. Phase 2C adds a reproducible automatic
+baseline and a private human-review contract; it does not qualify any direction
+for production.
 
 ## Directions
 
@@ -46,6 +47,17 @@ The private manifest should include a random item ID, direction, source/referenc
 language, domain, source provenance, license/consent status, expert review status,
 orthography policy, duplicate hash and split. Real names stay in a separate access-
 controlled consent register, never in evaluation exports.
+
+The Phase 2C canonical evaluation JSONL has exactly these fields:
+
+- `id`: non-semantic, pseudonymous item identifier;
+- `source_language` and `target_language`: canonical `fr`, `en` or `dyu`;
+- `source_text` and `reference_text`: non-empty NFC strings;
+- `license`: the admitted dataset license;
+- `source`: an HTTPS provenance URL.
+
+The evaluator rejects missing and unknown fields, duplicate IDs, mismatched
+directions, empty references and unsupported licenses before loading the model.
 
 ## Validation before splitting
 
@@ -109,6 +121,36 @@ coverage alongside averages.
 
 For French–English, qualified bilingual review remains required for a representative
 subset even when automatic metrics are strong.
+
+Private review records use a pseudonymous reviewer code and UTC timestamp. Each
+reviewer assigns an integer from 1 (unacceptable) to 5 (excellent) for fidelity,
+fluency, grammar, terminology, completeness and overall usefulness. Hallucination
+uses 1 for a severe fabricated or harmful meaning and 5 for no unsupported
+addition. A local-only comment may support adjudication. Public reports contain
+coverage, agreement and aggregate scores only.
+
+## Phase 2C frozen baseline
+
+- Model: `facebook/nllb-200-distilled-600M` at revision
+  `f8d333a098d19b4fd9a8b18f94170487ad3f821d`.
+- Model license: CC-BY-NC-4.0; research baseline only, with no production or
+  commercial claim.
+- Dataset: FLORES-200 `dev`, CC-BY-SA-4.0, archive SHA-256
+  `b8b0b76783024b85797e5cc75064eb83fc5288b41e9654dabc7be6ae944011f6`.
+- Selection: 100 aligned items per direction, ranked deterministically by
+  SHA-256 with seed 42. The `devtest` split remains unused.
+- Decoding: direct source-to-target translation using explicit NLLB language
+  codes; no pivot, fallback or post-correction.
+- Metrics: SacreBLEU 2.6.0 with tokenizer `13a`, and chrF with character order
+  6, word order 0 and beta 2. COMET and BERTScore were not run because no
+  suitable pinned, licensed multilingual evaluator was validated for all three
+  languages in this phase.
+- Runtime: CUDA only, one model instance, sequential directions, private
+  per-item predictions under ignored local storage and aggregate public output.
+
+FLORES was part of the original NLLB evaluation ecosystem. These results are a
+reproducibility baseline, not independent external evidence. See the
+[aggregate results](translation_baseline_results.md).
 
 ## Acceptance decision
 

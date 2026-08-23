@@ -10,6 +10,7 @@ entrypoints:
   asr_web_integration: docs/asr-web-integration.md
   translation_architecture: docs/translation_architecture.md
   translation_evaluation: docs/translation_evaluation_protocol.md
+  translation_baseline_results: docs/translation_baseline_results.md
   design_system: docs/design-system.md
   security: docs/SECURITY.md
   reliability: docs/RELIABILITY.md
@@ -59,6 +60,7 @@ quality_gates:
   harness: make harness-check
   full: make verify
   web: make web-verify
+  translation_evaluation: make translation-eval
 
 runtime_entrypoints:
   api: make api

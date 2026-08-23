@@ -29,3 +29,9 @@ des agrégats. Il ne contient aucun chemin, identifiant, texte, audio ou
 prédiction individuelle. Les métriques du pilote, du développement et du final
 holdout proviennent de jeux distincts et ne forment pas une comparaison
 directe.
+
+`translation/baseline_summary.json` et sa version Markdown contiennent
+uniquement les agrégats du benchmark NLLB sur FLORES-200 `dev` : cardinalités,
+empreintes, BLEU, chrF et mesures de ressources. Les 600 sources, références,
+prédictions et futures évaluations humaines restent sous `translation_data/`,
+hors Git. Ce benchmark de traduction est entièrement séparé des expériences ASR.
