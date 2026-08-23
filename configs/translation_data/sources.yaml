@@ -1,0 +1,224 @@
+schema_version: 1
+retrieval_date: "2026-08-23"
+sources:
+  - id: flores_200
+    name: FLORES-200
+    language_label: dyu_Latn (Dyula)
+    actual_language_variety: unknown_manding
+    license: CC-BY-SA-4.0
+    source_url: https://github.com/facebookresearch/flores/tree/main/flores200
+    commercial_use_allowed: true
+    redistribution_allowed: true
+    fine_tuning_allowed: true
+    publication_allowed: true
+    parallel_fr_dyu: true
+    parallel_en_dyu: true
+    quality: professionally translated benchmark with human quality assurance
+    domain: wikipedia_general
+    country_region: not variety-specific
+    status: admitted_evaluation_only
+    recommended_use: evaluation only; never mix its test sentences into training
+  - id: nllb_multi_domain
+    name: NLLB Multi Domain
+    language_label: dyu_Latn (Dyula)
+    actual_language_variety: unknown_manding
+    license: CC-BY-NC-4.0
+    source_url: https://github.com/facebookresearch/flores/tree/main/nllb_md
+    commercial_use_allowed: false
+    redistribution_allowed: true
+    fine_tuning_allowed: true
+    publication_allowed: true
+    parallel_fr_dyu: false
+    parallel_en_dyu: true
+    quality: professionally translated; news, health and unscripted chat
+    domain: multi_domain
+    country_region: not documented
+    status: admitted_noncommercial_research
+    recommended_use: isolated research candidate; keep separate from commercial-safe data
+  - id: koumankan_uvci
+    name: Koumankan4Dyula
+    language_label: card says Dioula-French while metadata also labels Bambara
+    actual_language_variety: candidate_ivoirian_dioula_unverified
+    license: CC-BY-SA-4.0
+    source_url: https://huggingface.co/datasets/uvci/Koumankan_mt_dyu_fr
+    commercial_use_allowed: true
+    redistribution_allowed: conditional_on_gated_access_terms
+    fine_tuning_allowed: conditional_on_gated_access_terms
+    publication_allowed: conditional_on_gated_access_terms
+    parallel_fr_dyu: true
+    parallel_en_dyu: false
+    quality: 10929 pairs claimed; gated; variety and overlap not independently verified
+    domain: unknown
+    country_region: Côte d'Ivoire
+    status: quarantined
+    recommended_use: request authorization and prove no ASR-corpus overlap before import
+  - id: tatoeba
+    name: Tatoeba textual sentences
+    language_label: per-sentence contributor label
+    actual_language_variety: unknown_manding
+    license: CC-BY-2.0-FR or per-item CC0-1.0
+    source_url: https://tatoeba.org/en/downloads
+    commercial_use_allowed: true
+    redistribution_allowed: true
+    fine_tuning_allowed: true
+    publication_allowed: true
+    parallel_fr_dyu: unknown
+    parallel_en_dyu: unknown
+    quality: community-contributed; attribution and linguistic review required
+    domain: short_general_sentences
+    country_region: not documented
+    status: research_lead
+    recommended_use: query exact dyu inventory, preserve attribution, then expert-review
+  - id: opus
+    name: OPUS corpus catalogue
+    language_label: corpus-dependent ISO labels
+    actual_language_variety: unknown_manding
+    license: corpus-specific
+    source_url: https://opus.nlpl.eu/corpora
+    commercial_use_allowed: conditional
+    redistribution_allowed: conditional
+    fine_tuning_allowed: conditional
+    publication_allowed: conditional
+    parallel_fr_dyu: unknown
+    parallel_en_dyu: unknown
+    quality: heterogeneous alignments and domains
+    domain: multi_source
+    country_region: source-dependent
+    status: quarantined
+    recommended_use: admit individual OPUS corpora only after upstream license and variety audit
+  - id: bible_uedin
+    name: bible-uedin via OPUS
+    language_label: language inventory does not establish an Ivorian dyu variety
+    actual_language_variety: unknown_manding
+    license: CC0-1.0 according to OPUS metadata
+    source_url: https://opus.nlpl.eu/datasets/bible-uedin
+    commercial_use_allowed: true
+    redistribution_allowed: true
+    fine_tuning_allowed: true
+    publication_allowed: true
+    parallel_fr_dyu: unknown
+    parallel_en_dyu: unknown
+    quality: verse-aligned religious domain; upstream ownership disclaimer applies
+    domain: religious
+    country_region: not documented
+    status: quarantined
+    recommended_use: verify dyu availability, upstream rights and variety before any import
+  - id: jw300
+    name: JW300
+    language_label: legacy multilingual labels
+    actual_language_variety: unknown_manding
+    license: unclear_at_item_and_upstream_level
+    source_url: https://opus.nlpl.eu/corpora
+    commercial_use_allowed: false
+    redistribution_allowed: false
+    fine_tuning_allowed: false
+    publication_allowed: false
+    parallel_fr_dyu: unknown
+    parallel_en_dyu: unknown
+    quality: large religious-domain alignments; legacy access and rights need clarification
+    domain: religious
+    country_region: source-dependent
+    status: quarantined
+    recommended_use: do not import until written licensing confirmation exists
+  - id: wikimedia
+    name: Wikimedia human-authored text
+    language_label: project-dependent
+    actual_language_variety: unknown_manding
+    license: CC-BY-SA-4.0 with project-specific exceptions
+    source_url: https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use
+    commercial_use_allowed: true
+    redistribution_allowed: true
+    fine_tuning_allowed: conditional_on_alignment_provenance
+    publication_allowed: true
+    parallel_fr_dyu: false
+    parallel_en_dyu: false
+    quality: human-authored but not inherently parallel
+    domain: encyclopedic
+    country_region: not variety-specific
+    status: research_lead
+    recommended_use: source prompts only with attribution; translations must be human-created
+  - id: masakhane
+    name: Masakhane dataset catalogue
+    language_label: dataset-dependent
+    actual_language_variety: unknown_manding
+    license: dataset-specific
+    source_url: https://github.com/masakhane-io/masakhane-community/blob/master/list-of-datasets.md
+    commercial_use_allowed: conditional
+    redistribution_allowed: conditional
+    fine_tuning_allowed: conditional
+    publication_allowed: conditional
+    parallel_fr_dyu: false
+    parallel_en_dyu: false
+    quality: curated community index; no direct Dyula pair verified in current listing
+    domain: multi_source
+    country_region: Africa
+    status: research_lead
+    recommended_use: partnership and discovery lead; audit every upstream dataset separately
+  - id: elra_ldc
+    name: ELRA and LDC catalogues
+    language_label: catalogue-dependent
+    actual_language_variety: unknown_manding
+    license: resource-specific paid or restricted terms
+    source_url: https://catalog.elra.info/en-us/
+    commercial_use_allowed: conditional
+    redistribution_allowed: conditional
+    fine_tuning_allowed: conditional
+    publication_allowed: conditional
+    parallel_fr_dyu: false
+    parallel_en_dyu: false
+    quality: professionally catalogued; no direct FR/EN-DYU parallel resource verified
+    domain: catalogue
+    country_region: source-dependent
+    status: research_lead
+    recommended_use: contact catalogues or institutions; do not infer rights from access
+  - id: ivoirian_institutions
+    name: ILA, UVCI and public Ivorian resources
+    language_label: Dioula/Jula in Côte d'Ivoire
+    actual_language_variety: ivoirian_dioula_candidate
+    license: no reusable corpus license verified
+    source_url: https://insaac.edu.ci/revue_sankofa/SANKOFA_N_18_JUIN_2020.pdf
+    commercial_use_allowed: false
+    redistribution_allowed: false
+    fine_tuning_allowed: false
+    publication_allowed: false
+    parallel_fr_dyu: potential
+    parallel_en_dyu: false
+    quality: high linguistic relevance; rights and digitization agreements required
+    domain: academic_and_public_service
+    country_region: Côte d'Ivoire
+    status: quarantined
+    recommended_use: pursue institutional partnership and written data agreement
+  - id: ivorian_lexicons
+    name: Ivorian Dioula lexicons and dictionaries
+    language_label: Jula/Dioula with source-specific variety notes
+    actual_language_variety: ivoirian_dioula_candidate
+    license: no machine-readable reuse license verified
+    source_url: https://dyu-lex.coastsystems.net/about
+    commercial_use_allowed: false
+    redistribution_allowed: false
+    fine_tuning_allowed: false
+    publication_allowed: false
+    parallel_fr_dyu: lexical_examples_only
+    parallel_en_dyu: lexical_examples_only
+    quality: useful terminology and variety evidence; not a sentence corpus
+    domain: lexicography
+    country_region: Côte d'Ivoire
+    status: quarantined
+    recommended_use: terminology assistance only after permission; never bulk-scrape
+  - id: manual_translation_campaign
+    name: IvoireVoice expert translation campaign
+    language_label: fr and dyu validated per pair
+    actual_language_variety: ivoirian_dioula_targeted
+    license: contributor agreement not yet executed
+    source_url: https://github.com/Inza01/ivoirevoice-ai
+    commercial_use_allowed: false
+    redistribution_allowed: false
+    fine_tuning_allowed: false
+    publication_allowed: false
+    parallel_fr_dyu: potential
+    parallel_en_dyu: false
+    quality: direct human translation plus independent competent-speaker review planned
+    domain: balanced_ivoirian_mvp
+    country_region: Côte d'Ivoire
+    status: preparation_requires_agreement
+    recommended_use: execute consent and rights agreement before creating or importing pairs

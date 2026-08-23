@@ -31,6 +31,10 @@ TRANSLATION_EVAL_DIR ?= $(IVOIREVOICE_TRANSLATION_EVALUATION_DIR)
 TRANSLATION_MODEL_CACHE_DIR ?= $(IVOIREVOICE_TRANSLATION_MODEL_CACHE_DIR)
 TRANSLATION_PRIVATE_OUTPUT_DIR ?= $(IVOIREVOICE_TRANSLATION_PRIVATE_OUTPUT_DIR)
 CONFIRM_TRANSLATION_EVAL ?= $(IVOIREVOICE_CONFIRM_TRANSLATION_EVAL)
+TRANSLATION_CORPUS_DIR ?= $(IVOIREVOICE_TRANSLATION_CORPUS_DIR)
+TRANSLATION_CORPUS_CONFIG ?= configs/translation_data/corpus.yaml
+TRANSLATION_REVIEW_HOST ?= 127.0.0.1
+TRANSLATION_REVIEW_PORT ?= 7862
 
 .PHONY: setup install-dev lint format typecheck test compile audit-repository
 .PHONY: harness-check verify-fast verify
@@ -48,7 +52,10 @@ CONFIRM_TRANSLATION_EVAL ?= $(IVOIREVOICE_CONFIRM_TRANSLATION_EVAL)
 .PHONY: full-finetune-refit
 .PHONY: final-holdout-preflight evaluate-final-holdout-refit-once
 .PHONY: evaluate-final-holdout-dy
-.PHONY: translation-eval
+.PHONY: translation-eval translation-data-import translation-data-normalize
+.PHONY: translation-data-audit translation-data-deduplicate
+.PHONY: translation-data-apply-reviews translation-data-split
+.PHONY: translation-data-freeze translation-data-report translation-data-review
 
 setup:
 	$(PYTHON) -m venv $(VENV)
@@ -128,6 +135,52 @@ translation-eval:
 	TRANSFORMERS_OFFLINE="1" \
 	$(VENV_PYTHON) -m ivoirevoice.services.translation_evaluation_runner \
 		--config $(TRANSLATION_EVAL_CONFIG)
+
+translation-data-import:
+	IVOIREVOICE_TRANSLATION_CORPUS_DIR="$(TRANSLATION_CORPUS_DIR)" \
+	$(VENV_PYTHON) scripts/translation_data_pipeline.py import \
+		--config $(TRANSLATION_CORPUS_CONFIG)
+
+translation-data-normalize:
+	IVOIREVOICE_TRANSLATION_CORPUS_DIR="$(TRANSLATION_CORPUS_DIR)" \
+	$(VENV_PYTHON) scripts/translation_data_pipeline.py normalize \
+		--config $(TRANSLATION_CORPUS_CONFIG)
+
+translation-data-audit:
+	IVOIREVOICE_TRANSLATION_CORPUS_DIR="$(TRANSLATION_CORPUS_DIR)" \
+	$(VENV_PYTHON) scripts/translation_data_pipeline.py audit \
+		--config $(TRANSLATION_CORPUS_CONFIG)
+
+translation-data-deduplicate:
+	IVOIREVOICE_TRANSLATION_CORPUS_DIR="$(TRANSLATION_CORPUS_DIR)" \
+	$(VENV_PYTHON) scripts/translation_data_pipeline.py deduplicate \
+		--config $(TRANSLATION_CORPUS_CONFIG)
+
+translation-data-apply-reviews:
+	IVOIREVOICE_TRANSLATION_CORPUS_DIR="$(TRANSLATION_CORPUS_DIR)" \
+	$(VENV_PYTHON) scripts/translation_data_pipeline.py apply-reviews \
+		--config $(TRANSLATION_CORPUS_CONFIG)
+
+translation-data-split:
+	IVOIREVOICE_TRANSLATION_CORPUS_DIR="$(TRANSLATION_CORPUS_DIR)" \
+	$(VENV_PYTHON) scripts/translation_data_pipeline.py split \
+		--config $(TRANSLATION_CORPUS_CONFIG)
+
+translation-data-freeze:
+	IVOIREVOICE_TRANSLATION_CORPUS_DIR="$(TRANSLATION_CORPUS_DIR)" \
+	$(VENV_PYTHON) scripts/translation_data_pipeline.py freeze \
+		--config $(TRANSLATION_CORPUS_CONFIG)
+
+translation-data-report:
+	IVOIREVOICE_TRANSLATION_CORPUS_DIR="$(TRANSLATION_CORPUS_DIR)" \
+	$(VENV_PYTHON) scripts/translation_data_pipeline.py report \
+		--config $(TRANSLATION_CORPUS_CONFIG)
+
+translation-data-review:
+	IVOIREVOICE_TRANSLATION_CORPUS_DIR="$(TRANSLATION_CORPUS_DIR)" \
+	$(VENV_PYTHON) scripts/review_translation_corpus.py \
+		--config $(TRANSLATION_CORPUS_CONFIG) \
+		--host $(TRANSLATION_REVIEW_HOST) --port $(TRANSLATION_REVIEW_PORT)
 
 web-asr-smoke:
 	$(VENV_PYTHON) scripts/web_asr_smoke.py
