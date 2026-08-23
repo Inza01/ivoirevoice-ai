@@ -5,7 +5,7 @@ known gap changes.
 
 | Domain | Grade | Evidence | Main gap |
 |---|---:|---|---|
-| Data pipeline | A- | deterministic split, hashes, quarantine, unit tests | corpus governance remains local |
+| Data pipeline | A- | deterministic grouped splits, provenance and license quarantine, pseudonymous review, atomic sealed freeze, synthetic tests | no real parallel pair has yet passed expert review |
 | Model adapters | B+ | typed backend, lazy load/unload, pinned revisions | real-model CI is optional |
 | Evaluation | A- | internal WER/CER, comparable-run checks, one-time aggregate holdout evidence | final holdout has only 3 speaker groups |
 | Training | A- | smoke/pilot/full gates, deterministic seed, split checks, atomic recovery | training orchestration remains complex |
@@ -13,7 +13,7 @@ known gap changes.
 | Gradio UI | B+ | offline construction tests, benchmark separation | Gradio 6 deprecations |
 | FastAPI | B+ | versioned discovery/transcription contracts, bounded temporary uploads, injected offline tests | real-model language smoke remains host-only |
 | Web platform | B+ | strict TypeScript, runtime contract validation, accessible ASR states and safe exports | browser E2E and public-runtime hardening remain open |
-| Translation | B- | provider port, exact mappings/capabilities, pinned local-only NLLB adapter, safe API and synthetic tests | no real-model smoke, licensed parallel benchmark or human quality evidence |
+| Translation | B | provider port, pinned local-only NLLB, six licensed FLORES directions, reproducible BLEU/chrF and safe aggregate reports | no independent Ivorian Dioula benchmark or qualified human review |
 | Repository harness | A- | agent map, knowledge map, CI, structural checks | freshness remains partly review-based |
 
 ## Required evidence

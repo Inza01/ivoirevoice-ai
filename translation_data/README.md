@@ -11,3 +11,15 @@ parallel sentence, human reference or private evaluation item belongs in Git.
 
 Each subdirectory ignores all content. Public reports may contain aggregates
 only.
+
+Phase 2C uses the following strict JSONL fields under `evaluation/<direction>/`:
+`id`, `source_language`, `target_language`, `source_text`, `reference_text`,
+`license` and `source`. The six direction files and the `_private/` prediction
+and review outputs are ignored. Only deterministic hashes, counts and aggregate
+metrics are publishable.
+
+Phase 2D uses the external root named by
+`IVOIREVOICE_TRANSLATION_CORPUS_DIR`; its contracts, review workflow and sealed
+split policy are documented in
+[`docs/translation_corpus_protocol.md`](../docs/translation_corpus_protocol.md).
+No real parallel pair has been imported into Git.

@@ -8,9 +8,10 @@
 | TD-005 | High | Governance | source-code license not selected | obtain owner decision before broader reuse |
 | TD-007 | High | Web security | the local upload path now sniffs and deletes audio, but authentication, authorization, rate limits and abuse controls remain absent | complete public-runtime threat model and controls before Internet exposure |
 | TD-008 | Medium | Accessibility | jsdom checks semantics but cannot prove browser contrast, reflow or full keyboard behavior | add Playwright plus browser axe, zoom, reduced-motion and keyboard journeys |
-| TD-009 | High | Translation evidence | NLLB declares `dyu_Latn`, but no dedicated Ivorian Dioula benchmark or human review exists | build a licensed expert-reviewed parallel evaluation set, freeze dev/test and evaluate all six directions |
+| TD-009 | High | Translation evidence | the reproducible FLORES baseline is not independent Ivorian evidence; Phase 2D now provides governed ingestion and review but contains zero admitted real pairs | run a licensed French–Ivorian-Dioula manual translation campaign, obtain independent review, then freeze splits |
 | TD-010 | High | Translation licensing | selected NLLB baseline is CC-BY-NC-4.0 and documented for research, not production | obtain legal/product approval or select and re-evaluate a production-compatible provider |
 | TD-011 | Medium | Translation runtime | timeout cancels waiting but cannot terminate a running Python inference thread; locking is process-local | introduce one application-level bounded worker queue with cooperative cancellation before multi-user deployment |
+| TD-012 | High | Parallel-data licensing | promising public resources remain gated, variety-ambiguous, corpus-specific or rights-unclear | obtain written terms and Ivorian-variety validation before changing any source from quarantined/lead to admitted |
 
 Debt is not fixed by hiding it. Close an item only when the validating evidence
 lands in the same change, and update `QUALITY.md` when the score changes.

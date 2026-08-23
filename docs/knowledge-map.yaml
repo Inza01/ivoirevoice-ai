@@ -10,6 +10,9 @@ entrypoints:
   asr_web_integration: docs/asr-web-integration.md
   translation_architecture: docs/translation_architecture.md
   translation_evaluation: docs/translation_evaluation_protocol.md
+  translation_baseline_results: docs/translation_baseline_results.md
+  translation_data_governance: docs/translation_data_governance.md
+  translation_corpus_protocol: docs/translation_corpus_protocol.md
   design_system: docs/design-system.md
   security: docs/SECURITY.md
   reliability: docs/RELIABILITY.md
@@ -59,6 +62,9 @@ quality_gates:
   harness: make harness-check
   full: make verify
   web: make web-verify
+  translation_evaluation: make translation-eval
+  translation_data_audit: make translation-data-audit
+  translation_data_freeze: make translation-data-freeze
 
 runtime_entrypoints:
   api: make api
@@ -78,3 +84,6 @@ runtime_entrypoints:
   final_holdout_preflight: make final-holdout-preflight
   final_holdout_evaluation: make evaluate-final-holdout-refit-once
   final_holdout_legacy_disabled: make evaluate-final-holdout-dy
+  translation_data_review: make translation-data-review
+  translation_data_audit: make translation-data-audit
+  translation_data_freeze: make translation-data-freeze

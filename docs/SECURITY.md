@@ -30,6 +30,12 @@ aggregates.
    temporary directory, validated, processed once and deleted immediately.
 9. Phase 2B translation accepts bounded JSON through an allowlisted route,
    resolves one exact provider direction and retains neither input nor output.
+10. Phase 2C translation evaluation reads only its dedicated licensed text
+    boundary; it cannot resolve ASR corpus, checkpoint or final-holdout roots.
+11. Phase 2D resolves its corpus through one external root, admits only
+    registry-approved sources, stores reviewer codes as hashes and writes only
+    aggregate public reports. Its test receipt is created `SEALED` and cannot
+    be opened by any Phase 2D command.
 
 ## Required controls
 
@@ -61,6 +67,12 @@ aggregates.
 - Keep translation weights and caches outside Git. The NLLB adapter must use
   its pinned revision with `local_files_only=True`; no API request may trigger a
   model download.
+- Keep translation source/reference pairs, per-item predictions and reviewer
+  records under ignored `translation_data/` storage. Public evaluation reports
+  may contain only reviewed aggregates, fingerprints, provenance and counts.
+- Keep the validated parallel corpus entirely outside the repository through
+  `IVOIREVOICE_TRANSLATION_CORPUS_DIR`; do not copy it into the ignored tree as
+  a convenience. Quarantined or evaluation-only sources cannot pass import.
 - Treat the one-shot browser transcription hand-off as ephemeral: store it in
   session storage only, remove it on first read and never put text in a URL.
 

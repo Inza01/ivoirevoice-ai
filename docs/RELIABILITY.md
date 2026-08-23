@@ -20,6 +20,11 @@
   exactly once with no pivot or language fallback;
 - each translation request unloads its provider and never persists source or
   translated text.
+- translation evaluation validates all six frozen datasets before loading the
+  model, runs directions sequentially and publishes reports atomically.
+- translation corpus freeze groups document/content/near overlaps, stages all
+  private manifests before one rename and refuses changed, partial or consumed
+  frozen decisions.
 
 ## Feedback loops
 
@@ -50,6 +55,15 @@ code. Its 30-second HTTP timeout stops waiting but cannot forcibly terminate a
 running Python inference thread; the bounded worker-queue replacement is
 tracked as technical debt.
 
+The Phase 2C evaluator logs no sentence content. Its public report contains
+only dataset fingerprints, counts, automatic metrics and runtime aggregates;
+per-item predictions and human-review records remain in ignored local storage.
+
+The Phase 2D corpus tools emit only a stage, count and safe state. Detailed
+pairs, reviewer comments and receipt files stay under the external private root.
+Near duplicates are retained for review; failures do not delete an input or
+silently reassign a previously frozen test.
+
 ## Recovery
 
 - model and UI failures are retriable without modifying data;
@@ -65,3 +79,5 @@ tracked as technical debt.
 
 Real-model smoke tests are optional because they require authorized local
 assets. Their absence must be reported, never silently treated as success.
+The Phase 2C NLLB smoke and six-direction run were executed on the host GPU;
+they are not part of offline CI and must not be rerun implicitly by `make verify`.

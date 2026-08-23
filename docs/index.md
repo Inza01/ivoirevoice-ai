@@ -19,6 +19,12 @@ needed for a task.
   capabilities, language mappings and private runtime boundary.
 - [Translation evaluation](translation_evaluation_protocol.md): dedicated
   development/test protocol and human review for six text directions.
+- [Translation baseline results](translation_baseline_results.md): Phase 2C
+  aggregate NLLB/FLORES scores, runtime evidence and limitations.
+- [Translation data governance](translation_data_governance.md): source,
+  variety, license, commercial-use and admission decisions for Phase 2D.
+- [Translation corpus protocol](translation_corpus_protocol.md): private
+  import, audit, review, split and sealed-final-test workflow.
 - [Design system](design-system.md): accessible visual and interaction rules
   for the new web platform.
 - [Core engineering beliefs](design-docs/core-beliefs.md): durable design
@@ -45,6 +51,10 @@ needed for a task.
   implementation scope, decisions and validation evidence for the new web shell.
 - [Phase 2A ASR execution plan](exec-plans/completed/web-asr-integration.md):
   completed integration scope, decisions and validation evidence.
+- [Phase 2C translation baseline plan](exec-plans/completed/translation-baseline-evaluation.md):
+  frozen data/model decisions and execution evidence.
+- [Phase 2D parallel corpus plan](exec-plans/active/dioula-parallel-corpus.md):
+  governed Ivorian-Dioula parallel-data foundation and validation evidence.
 
 ## Machine-readable navigation
 

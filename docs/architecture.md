@@ -242,6 +242,15 @@ l'interface loopback et le partage public Gradio est explicitement désactivé.
 
 Le stockage des données, checkpoints et sorties reste hors Git.
 
+Le corpus parallèle de Phase 2D reste derrière une racine externe unique. Le
+domaine `data/translation_corpus/` valide les contrats, la provenance, les
+licences, les variantes, les doublons, les revues et les splits. Un script
+Gradio local est uniquement un adaptateur de saisie : il charge les paires
+auditées et écrit des événements pseudonymisés, sans logique de traduction ni
+appel modèle. Le gel passe par un répertoire de staging puis un renommage
+atomique et initialise un reçu `SEALED`; aucune commande Phase 2D ne consomme ce
+test ni n'entraîne un modèle.
+
 ## Évaluation finale one-time
 
 La voie finale est isolée du comparateur historique :

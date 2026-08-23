@@ -1,0 +1,28 @@
+translation_corpus:
+  schema_version: 1
+  private_root_environment_variable: IVOIREVOICE_TRANSLATION_CORPUS_DIR
+  source_registry: configs/translation_data/sources.yaml
+  incoming_pairs: incoming/parallel_pairs.jsonl
+  incoming_provenance: incoming/data_provenance.jsonl
+  audited_pairs: working/audited_pairs.jsonl
+  review_events: review/review_events.jsonl
+  reviewed_pairs: reviewed/parallel_pairs.jsonl
+  frozen_directory: frozen/v0.1
+  public_report_directory: reports/translation_data
+  seed: 42
+  split:
+    train_ratio: 0.8
+    validation_ratio: 0.1
+    test_ratio: 0.1
+    minimum_split_pairs: 30
+    pilot_target_pairs: 500
+  quality:
+    near_duplicate_threshold: 0.92
+    minimum_characters: 2
+    maximum_characters: 2000
+    high_punctuation_ratio: 0.4
+  freeze:
+    dataset_version: dioula-parallel-v0.1-local
+    required_test_review_count: 1
+    preferred_test_review_count: 2
+    final_test_initial_state: SEALED
